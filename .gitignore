@@ -1,0 +1,9 @@
+# Служебные файлы
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# Временные папки
+_tmp/
+_inspect/
