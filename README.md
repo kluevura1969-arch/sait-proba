@@ -2,46 +2,64 @@
 
 Одностраничный сайт: весь HTML, CSS и JavaScript лежат внутри одного файла `index.html`
 (стили и скрипты встроены как `data:`-URI, внешних зависимостей нет).
+Изображения — в папке `images/` (webp, около 83 МБ).
+
+## Разделы сайта
+
+- **Главная** — три колонки с избранными кадрами.
+- **Свадебные серии** — 8 папок: Александра и Никита, Свадебный фотоальбом,
+  Wedding 2-26, Wedding 3-26, Wedding 4-26, Wedding 5-26, Wedding 6-26, Wedding 1-26.
+- **Love story** — альбом «Александра и Никита».
+- **Семейные фотосессии** — альбом «Семья в парке».
+- **О себе**, **Цены**, **Контакты**.
+
+Номера на обложках папок задаются полем `num` у альбома в данных сайта.
 
 ## Публикация на GitHub Pages
 
-1. Создайте на GitHub пустой репозиторий (без README и лицензии).
-2. Загрузите туда файлы из этой папки (см. команды ниже).
-3. В репозитории откройте **Settings → Pages**.
-4. В блоке **Build and deployment** выберите **Deploy from a branch**, ветку `main`
-   и папку `/ (root)`, нажмите **Save**.
-5. Через 1–2 минуты сайт будет доступен по адресу
-   `https://<ваш-логин>.github.io/<имя-репозитория>/`.
+Репозиторий уже создан локально (ветка `main`, все изменения закоммичены),
+поэтому нужен только удалённый репозиторий и `git push`.
 
-Команды для загрузки (PowerShell, из этой папки):
+1. Войдите на https://github.com (или зарегистрируйтесь, если аккаунта нет).
+2. Создайте **пустой** репозиторий: https://github.com/new — имя, например
+   `wedding-site`, тип **Public**, галочки «Add a README» и «Add .gitignore» не нужны.
+3. В PowerShell из папки сайта выполните:
 
 ```powershell
-git init -b main
-git add .
-git commit -m "Сайт-визитка"
-git remote add origin https://github.com/<логин>/<репозиторий>.git
+cd C:\DeepSeek\DeepSeek-sait
+git remote add origin https://github.com/<логин>/wedding-site.git
 git push -u origin main
 ```
 
-Вместо пароля GitHub попросит **Personal Access Token** — создайте его в
-**Settings → Developer settings → Personal access tokens → Tokens (classic)**, права `repo`.
+При первом push Git предложит войти: «Sign in with your browser» откроет браузер
+для входа в GitHub, либо введите логин и **Personal Access Token** вместо пароля
+(Settings → Developer settings → Personal access tokens → Tokens (classic), право `repo`).
 
-## Фотографии
+4. В репозитории откройте **Settings → Pages**.
+5. В блоке **Build and deployment** выберите **Deploy from a branch**, ветку `main`
+   и папку `/ (root)`, нажмите **Save**.
+6. Через 1–2 минуты сайт будет доступен по адресу
+   `https://<логин>.github.io/wedding-site/`.
 
-Сайт ссылается на изображения по относительным путям, например:
+Чтобы адрес был коротким (`https://<логин>.github.io/`), назовите репозиторий
+`<логин>.github.io`.
 
+## Обновление сайта после правок
+
+```powershell
+cd C:\DeepSeek\DeepSeek-sait
+git add -A
+git commit -m "Что изменилось"
+git push
 ```
-images/wedding/01.webp
-images/love/01.webp
-images/family/01.webp
+
+GitHub Pages обновится автоматически через минуту-две.
+
+## Автор коммитов
+
+В локальном репозитории указан e-mail `yuri.klyuev@example.com`. Чтобы поставить свой:
+
+```powershell
+git config user.email "ваша@почта"
+git commit --amend --reset-author --no-edit
 ```
-
-Папки и имена файлов должны совпадать с этими путями, иначе вместо фотографий
-будут «битые» картинки. Используются форматы `.webp`; подойдёт и `.jpg`, если
-поменять расширения в данных сайта.
-
-## Замена текста, цен и контактов
-
-Демонстрационные данные (названия серий, цены, телефоны, ссылки) находятся
-внутри `index.html` в виде base64-кодированного JavaScript-модуля. Править его
-вручную неудобно — проще пересобрать файл из читаемых исходников.
