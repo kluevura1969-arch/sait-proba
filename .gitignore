@@ -13,3 +13,13 @@ Live store/
 Александра и Никита/
 Прогулка в парке/
 Свадебный фотоальбом/
+# Служебные папки среды (не относятся к сайту)
+.pydeps/
+in/
+out/
+tmp/
+masks/
+qa_masks/
+render_frames/
+pypcache/
+analysis_obruch/
